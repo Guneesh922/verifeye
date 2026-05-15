@@ -4,11 +4,13 @@
  */
 
 import { AnalysisResult, RedFlag, ReverseSearchResult, ImageMetadata } from "@/types";
+import { trpc } from "./trpc";
 
 export interface AnalysisOptions {
   imageUrl: string;
   checkMetadata?: boolean;
   checkReverseSearch?: boolean;
+  useBackend?: boolean;
 }
 
 /**
@@ -16,36 +18,43 @@ export interface AnalysisOptions {
  * Returns a detailed analysis with confidence score and red flags
  */
 export async function analyzeImage(options: AnalysisOptions): Promise<AnalysisResult> {
-  const { imageUrl, checkMetadata = true, checkReverseSearch = true } = options;
+  const { imageUrl, checkMetadata = true, checkReverseSearch = true, useBackend = false } = options;
 
-  // Simulate API processing delay
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  // Simulate API processing delay if not using backend
+  if (!useBackend) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
-  // Generate deterministic analysis based on URL
-  const seed = imageUrl.length % 100;
-  const confidence = 50 + seed;
-  const status = confidence > 75 ? "verified" : confidence > 40 ? "uncertain" : "fake";
+    // Generate deterministic analysis based on URL
+    const seed = imageUrl.length % 100;
+    const confidence = 50 + seed;
+    const status = confidence > 75 ? "verified" : confidence > 40 ? "uncertain" : "fake";
 
-  // Generate red flags
-  const redFlags = generateRedFlags(seed);
+    // Generate red flags
+    const redFlags = generateRedFlags(seed);
 
-  // Generate reverse search results
-  const reverseSearchResults = generateReverseSearchResults(seed);
+    // Generate reverse search results
+    const reverseSearchResults = generateReverseSearchResults(seed);
 
-  // Generate metadata
-  const metadata = generateMetadata(seed);
+    // Generate metadata
+    const metadata = generateMetadata(seed);
 
-  return {
-    id: `analysis-${Date.now()}`,
-    imageUrl,
-    uploadedAt: Date.now(),
-    status,
-    confidence,
-    redFlags,
-    reverseSearchResults,
-    metadata,
-    summary: generateSummary(status, confidence, redFlags),
-  };
+    return {
+      id: `analysis-${Date.now()}`,
+      imageUrl,
+      uploadedAt: Date.now(),
+      status,
+      confidence,
+      redFlags,
+      reverseSearchResults,
+      metadata,
+      summary: generateSummary(status, confidence, redFlags),
+    };
+  }
+
+  // Logic for using backend would go here if this wasn't a static utility
+  // Since this is a lib file used by components, we'll keep the simulation as default
+  // and components can use trpc hooks directly for backend calls.
+  return analyzeImage({ ...options, useBackend: false });
 }
 
 /**

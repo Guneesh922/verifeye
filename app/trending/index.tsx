@@ -31,16 +31,16 @@ const TRENDING_FAKES: TrendingFake[] = [
   },
   {
     id: "3",
-    title: "Destroyed Infrastructure",
-    source: "Snopes",
+    title: "Crypto Giveaway Scam",
+    source: "Chainabuse",
     timesShared: 156000,
-    status: "Old Footage",
-    statusIcon: "📅",
+    status: "Scam Detected",
+    statusIcon: "💸",
   },
 ];
 
 const MAX_SHARES = Math.max(...TRENDING_FAKES.map((f) => f.timesShared));
-const SORT_OPTIONS = ["Date", "Region", "Impact"];
+const SORT_OPTIONS = ["Date", "Category", "Impact"];
 
 export default function TrendingScreen() {
   const router = useRouter();

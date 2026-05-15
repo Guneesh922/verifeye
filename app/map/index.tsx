@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 
-const REGIONS = ["All", "Ukraine", "Gaza", "Middle East", "Other"];
+const REGIONS = ["All", "Scams", "Fake News", "Conflict Zones", "Other"];
 const MAP_DOTS = [
   { x: 25, y: 35, verified: true },
   { x: 42, y: 28, verified: false },
@@ -28,8 +28,8 @@ export default function MapScreen() {
 
           {/* Header */}
           <View className="gap-1 pt-2">
-            <Text className="text-2xl font-bold text-foreground">Conflict Map</Text>
-            <Text className="text-sm text-muted">Verified vs. unverified reports by location</Text>
+            <Text className="text-2xl font-bold text-foreground">Scam & Fake Map</Text>
+            <Text className="text-sm text-muted">Real-time hotspots of misinformation</Text>
           </View>
 
           {/* Map visual placeholder */}
@@ -98,7 +98,7 @@ export default function MapScreen() {
               </View>
               <View className="flex-row items-center gap-2">
                 <View className="w-3 h-3 rounded-full bg-error" />
-                <Text style={{ fontSize: 10, color: "#374151" }}>Suspected Fake</Text>
+                <Text style={{ fontSize: 10, color: "#374151" }}>Fraud/Fake</Text>
               </View>
             </View>
 
@@ -110,7 +110,7 @@ export default function MapScreen() {
 
           {/* Filter chips */}
           <View className="gap-2">
-            <Text className="text-sm font-bold text-foreground">Filter by Region</Text>
+            <Text className="text-sm font-bold text-foreground">Filter by Category</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row gap-2">
                 {REGIONS.map((region) => (

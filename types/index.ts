@@ -3,8 +3,8 @@
  */
 
 export type VerificationStatus = "verified" | "fake" | "uncertain" | "pending";
-export type ConflictZone = "ukraine" | "gaza" | "middle-east" | "other";
-export type ImageCategory = "military" | "civilian" | "infrastructure" | "casualty" | "other";
+export type ConflictZone = "ukraine" | "gaza" | "middle-east" | "other" | "scam" | "fake-news";
+export type ImageCategory = "military" | "civilian" | "infrastructure" | "casualty" | "other" | "scam" | "fake-news";
 
 /**
  * Represents a verified or analyzed image

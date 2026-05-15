@@ -53,8 +53,8 @@ export default function ReportScreen() {
 
           {/* Header */}
           <View className="gap-1 pt-2">
-            <Text className="text-2xl font-bold text-foreground">Report Fake Image</Text>
-            <Text className="text-sm text-muted">Help us identify and track misinformation</Text>
+            <Text className="text-2xl font-bold text-foreground">Report Fraud or Fakes</Text>
+            <Text className="text-sm text-muted">Help us identify scams and misinformation</Text>
           </View>
 
           {/* Image URL */}
@@ -79,11 +79,11 @@ export default function ReportScreen() {
             )}
           </View>
 
-          {/* Conflict Zone */}
+          {/* Category */}
           <View className="gap-2">
-            <Text className="text-sm font-semibold text-foreground">Conflict Zone</Text>
+            <Text className="text-sm font-semibold text-foreground">Category</Text>
             <View className="flex-row gap-2 flex-wrap">
-              {["Ukraine", "Gaza", "Middle East", "Other"].map((r) => (
+              {["Scam", "Fake News", "Conflict", "Other"].map((r) => (
                 <TouchableOpacity
                   key={r}
                   onPress={() => setRegion(r)}

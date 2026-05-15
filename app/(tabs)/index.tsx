@@ -48,7 +48,7 @@ export default function HomeScreen() {
               </View>
               <View>
                 <Text className="text-2xl font-bold text-foreground tracking-tight">VerifEye</Text>
-                <Text className="text-xs text-muted" style={{ marginTop: -2 }}>Combat misinformation</Text>
+                <Text className="text-xs text-muted" style={{ marginTop: -2 }}>Detect scams & misinformation</Text>
               </View>
             </View>
             <TouchableOpacity
@@ -67,16 +67,16 @@ export default function HomeScreen() {
           >
             <View className="flex-row items-start gap-4">
               <View className="w-14 h-14 rounded-2xl bg-white/20 items-center justify-center">
-                <Text style={{ fontSize: 28 }}>📸</Text>
+                <Text style={{ fontSize: 28 }}>🕵️‍♂️</Text>
               </View>
               <View className="flex-1">
-                <Text className="text-xs font-semibold text-white/70 uppercase tracking-widest mb-1">Quick Action</Text>
-                <Text className="text-xl font-bold text-white mb-1">Verify an Image</Text>
-                <Text className="text-sm text-white/75">Upload or paste a URL · AI-powered analysis</Text>
+                <Text className="text-xs font-semibold text-white/70 uppercase tracking-widest mb-1">Stay Safe</Text>
+                <Text className="text-xl font-bold text-white mb-1">Detect Scams & Fakes</Text>
+                <Text className="text-sm text-white/75">AI-powered image & news analysis</Text>
               </View>
             </View>
             <View className="mt-4 self-start bg-white/20 rounded-full px-4 py-1.5">
-              <Text className="text-xs font-semibold text-white">Get started →</Text>
+              <Text className="text-xs font-semibold text-white">Analyze now →</Text>
             </View>
           </TouchableOpacity>
 
@@ -131,8 +131,8 @@ export default function HomeScreen() {
               <View className="w-11 h-11 bg-blue-100 rounded-xl items-center justify-center">
                 <Text style={{ fontSize: 22 }}>🗺️</Text>
               </View>
-              <Text className="font-semibold text-foreground text-sm text-center">Conflict Map</Text>
-              <Text className="text-xs text-muted text-center leading-relaxed">Verified vs. fake by region</Text>
+              <Text className="font-semibold text-foreground text-sm text-center">Scam & Fake Map</Text>
+              <Text className="text-xs text-muted text-center leading-relaxed">Global hotspots of fraud</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
