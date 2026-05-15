@@ -25,4 +25,42 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const analyses = mysqlTable("analyses", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").references(() => users.id),
+  imageUrl: text("imageUrl").notNull(),
+  status: mysqlEnum("status", ["verified", "fake", "uncertain", "pending"]).default("pending").notNull(),
+  confidence: int("confidence").notNull(),
+  summary: text("summary"),
+  redFlags: text("redFlags"), // JSON string
+  metadata: text("metadata"), // JSON string
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const communityReports = mysqlTable("community_reports", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").references(() => users.id),
+  imageUrl: text("imageUrl").notNull(),
+  reason: text("reason").notNull(),
+  category: mysqlEnum("category", ["conflict", "scam", "fake-news", "other"]).default("other").notNull(),
+  status: mysqlEnum("status", ["pending", "reviewed", "approved", "rejected"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const trendingFakes = mysqlTable("trending_fakes", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  imageUrl: text("imageUrl").notNull(),
+  sourceUrl: text("sourceUrl"),
+  category: mysqlEnum("category", ["conflict", "scam", "fake-news", "other"]).default("other").notNull(),
+  timesShared: int("timesShared").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Analysis = typeof analyses.$inferSelect;
+export type InsertAnalysis = typeof analyses.$inferInsert;
+export type CommunityReport = typeof communityReports.$inferSelect;
+export type InsertCommunityReport = typeof communityReports.$inferInsert;
+export type TrendingFake = typeof trendingFakes.$inferSelect;
+export type InsertTrendingFake = typeof trendingFakes.$inferInsert;

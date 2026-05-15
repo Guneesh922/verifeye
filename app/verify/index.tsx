@@ -43,8 +43,8 @@ export default function VerifyScreen() {
 
           {/* ── Header ── */}
           <View className="gap-1 pt-2">
-            <Text className="text-2xl font-bold text-foreground">Verify Image</Text>
-            <Text className="text-sm text-muted">Upload or paste a URL to check authenticity</Text>
+            <Text className="text-2xl font-bold text-foreground">Verify Content</Text>
+            <Text className="text-sm text-muted">Check for AI generation, scams, or fake news</Text>
           </View>
 
           {/* ── Upload Zone ── */}
@@ -134,10 +134,10 @@ export default function VerifyScreen() {
               <Text className="font-bold text-foreground text-sm">Verification Tips</Text>
             </View>
             {[
-              "Check for inconsistent lighting and shadows",
-              "Look for distorted text on signs",
-              "Verify location using Google Maps",
-              "Use reverse image search for the source",
+              "AI: Check for inconsistent lighting and shadows",
+              "Scams: Be wary of 'too good to be true' offers",
+              "Fake News: Verify the source domain and date",
+              "Cross-reference using reverse image search",
             ].map((tip, i) => (
               <View key={i} className="flex-row items-start gap-2">
                 <View className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
